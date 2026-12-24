@@ -10,6 +10,7 @@ import {
   CreditCard,
   Droplets,
   FileBarChart2,
+  FileText,
   FlaskConical,
   Globe,
   History,
@@ -60,6 +61,7 @@ export const APP_NAV_GROUPS: NavGroup[] = [
       { id: 'fault-centre', label: 'Fault & Alert Centre', Icon: AlertTriangle },
       { id: 'ai-advisor', label: 'AI Water Advisor', Icon: Sparkles },
       { id: 'reports', label: 'Reports', Icon: FileBarChart2 },
+      { id: 'google-docs', label: 'Google Docs', Icon: FileText },
     ],
   },
   {
@@ -95,6 +97,7 @@ const PAGE_TITLES: Record<AppPageId, string> = {
   'fault-centre': 'Fault & Alert Centre',
   'ai-advisor': 'AI Water Management Advisor',
   reports: 'Reports',
+  'google-docs': 'Google Docs',
   'visual-tour': 'Visual Tour',
   'test-suite': 'Evaluator Test Suite',
   settings: 'Settings',

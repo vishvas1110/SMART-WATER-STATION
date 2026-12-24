@@ -280,6 +280,7 @@ export type AppPageId =
   | 'fault-centre'
   | 'ai-advisor'
   | 'reports'
+  | 'google-docs'
   | 'visual-tour'
   | 'test-suite'
   | 'settings';

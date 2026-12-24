@@ -21,6 +21,7 @@ import { DeviceConfigPage } from './pages/DeviceConfigPage';
 import { FaultCentrePage } from './pages/FaultCentrePage';
 import { AiAdvisorPage } from './pages/AiAdvisorPage';
 import { ReportsPage } from './pages/ReportsPage';
+import { GoogleDocsPage } from './pages/GoogleDocsPage';
 import { VisualTourPage } from './pages/VisualTourPage';
 import { TestSuitePage } from './pages/TestSuitePage';
 import { DocumentationPage } from './pages/DocumentationPage';
@@ -290,6 +291,16 @@ export default function App() {
           <ReportsPage
             transactions={data.transactions}
             stations={data.stations}
+            alerts={data.alerts}
+            onOpenGoogleDocs={() => handleNavigate('google-docs')}
+          />
+        )}
+
+        {currentPage === 'google-docs' && (
+          <GoogleDocsPage
+            kpis={data.kpis}
+            stations={data.stations}
+            transactions={data.transactions}
             alerts={data.alerts}
           />
         )}

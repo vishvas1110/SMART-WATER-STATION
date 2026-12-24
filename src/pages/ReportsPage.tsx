@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Download, FileBarChart2, Printer } from 'lucide-react';
+import { Download, FileBarChart2, FileText, Printer } from 'lucide-react';
 import type { AlertRecord, Station, TimeframeFilter, TransactionRecord } from '../types/sws';
 import { computeDashboardKpis, filterTransactionsByRange, formatInr, formatLitres, transactionsToCsv } from '../utils/waterLogic';
 
@@ -7,9 +7,10 @@ interface ReportsPageProps {
   transactions: TransactionRecord[];
   stations: Station[];
   alerts: AlertRecord[];
+  onOpenGoogleDocs?: () => void;
 }
 
-export function ReportsPage({ transactions, stations, alerts }: ReportsPageProps) {
+export function ReportsPage({ transactions, stations, alerts, onOpenGoogleDocs }: ReportsPageProps) {
   const [range, setRange] = useState<TimeframeFilter>('30d');
   const scopedTx = filterTransactionsByRange(transactions, range);
   const failedCount = scopedTx.filter((t) => t.paymentStatus === 'Failed').length;
@@ -158,6 +159,28 @@ export function ReportsPage({ transactions, stations, alerts }: ReportsPageProps
             </button>
           </div>
         </div>
+
+        {onOpenGoogleDocs && (
+          <div className="rounded-lg border border-sky-200 dark:border-sky-900 bg-sky-50/60 dark:bg-sky-950/30 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 no-print">
+            <div>
+              <h4 className="text-sm font-bold text-[#0a1f3c] dark:text-white flex items-center gap-2">
+                <FileText className="w-4 h-4 text-[#1d4ed8] dark:text-sky-400" />
+                Save Report to Google Docs
+              </h4>
+              <p className="text-xs text-slate-600 dark:text-slate-300 mt-0.5">
+                Connect your Google account to create, edit, or append live Smart Water Station reports in Google Docs.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={onOpenGoogleDocs}
+              className="inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-lg bg-[#1d4ed8] hover:bg-[#1e40af] dark:bg-sky-500 dark:text-slate-950 text-white cursor-pointer whitespace-nowrap shrink-0"
+            >
+              <FileText className="w-3.5 h-3.5" />
+              Open Google Docs
+            </button>
+          </div>
+        )}
       </div>
     </div>
   );
