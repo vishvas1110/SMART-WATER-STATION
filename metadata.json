@@ -1,0 +1,6 @@
+{
+  "name": "SMART WATER STATION",
+  "description": "Connected Water. Convenient Access. An affordable IoT-based smart water dispensing, digital payment, live telemetry, and Dispense Assurance platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

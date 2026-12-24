@@ -1,0 +1,126 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-navy-950: #061325;
+  --color-navy-900: #0a1f3c;
+  --color-navy-800: #102d54;
+  --color-royal-600: #1d4ed8;
+  --color-royal-700: #1e40af;
+  --color-aqua-500: #0ea5e9;
+  --color-aqua-400: #38bdf8;
+  --color-cyan-400: #22d3ee;
+  --color-advisor-600: #7c3aed;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-[#f6f8fb] text-slate-900 dark:bg-[#07111f] dark:text-slate-100 antialiased selection:bg-sky-200 selection:text-slate-900 dark:selection:bg-sky-900 dark:selection:text-white;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes water-pour {
+  0% {
+    transform: translateY(-50%);
+  }
+  100% {
+    transform: translateY(0%);
+  }
+}
+
+@keyframes water-wave {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes droplet-fall {
+  0% {
+    transform: translateY(-6px) scale(0.9);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(112px) scale(0.75);
+    opacity: 0;
+  }
+}
+
+.animate-water-stream {
+  background-image: repeating-linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.78) 0px,
+    rgba(186, 230, 253, 0.5) 14px,
+    rgba(14, 165, 233, 0.92) 28px,
+    rgba(34, 211, 238, 0.8) 44px
+  );
+  will-change: transform;
+  animation: water-pour 0.55s linear infinite;
+}
+
+.animate-water-wave {
+  animation: water-wave 4.2s linear infinite;
+}
+
+.animate-droplet {
+  animation: droplet-fall 1.15s ease-in infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-water-stream,
+  .animate-water-wave,
+  .animate-droplet {
+    animation: none;
+  }
+}
+
+/* Clean custom scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.3);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.5);
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+}
